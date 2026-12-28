@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{cmap}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb{C}}
+\title{The steady-state degree of multisite distributive phosphorylation is $2n+1$}
+\author{Lijie Yang\\ Shenzhen University, Shenzhen, China\\ \texttt{ylj.kahn@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Multisite distributive phosphorylation is a basic signalling motif in which
+a kinase and a phosphatase act in opposition on the $n$ sites of a substrate,
+one site per encounter. For the $n$-site sequential distributive network
+$PC_n$ ($3n+3$ species, $6n$ reactions), Gross and Hill conjectured that the
+steady-state degree---the number of complex steady states for generic rate
+constants and generic initial conditions, boundary steady states
+included---equals $2n+1$. We prove the conjecture for every $n\ge1$.
+Compared with the classical upper bound $2n-1$ on the number of positive
+steady states, the count $2n+1$ shows that at generic positive parameters
+at least two of the complex steady states are not positive, and at least
+one of them has a negative ratio of free kinase to free phosphatase. The
+exact count also fixes the number of paths a parameter homotopy must
+track, and the proof gives a complete one-parameter description of all
+steady states. For generic parameters the $2n+1$ complex steady states
+are pairwise distinct and every coordinate of each is nonzero; in
+particular there are no boundary steady states. The proof eliminates the
+steady-state system to a single polynomial of degree exactly $2n+1$ in the
+ratio of free kinase to free phosphatase and shows that its roots are in
+bijection with the steady states. This linear count lies far below the
+exponential B\'ezout bound and the quadratic mixed volume recorded for
+$PC_n$, and it is exact for general positive parameters, not only at
+specially chosen ones.
+\end{abstract}
+\noindent\textbf{Keywords:} steady-state degree; chemical reaction network;
+multisite phosphorylation; multistationarity; elimination
+
+\medskip\noindent\textbf{MSC 2020:} 92C45, 14Q20, 13P15
+
+\section{Introduction}
+\subsection{Biological background and literature review}
+Reversible phosphorylation is one of the principal mechanisms by which
+cells convert extracellular signals into intracellular decisions. A kinase
+attaches phosphate groups to a substrate protein and a phosphatase removes
+them; when the substrate carries several phosphorylation sites, the
+$2^n$ conceivable phospho-forms can encode graded, threshold-like, or
+switch-like responses depending on the mechanism by which the two enzymes
+process the sites \cite{GK,HF,MHK,SalazarHofer}. Already for a single
+site, saturation of the two converter enzymes produces the
+zero-order ultrasensitivity of Goldbeter and Koshland \cite{GK}: a small
+change in the balance of kinase and phosphatase activity can flip the
+substrate almost completely between its unmodified and modified forms.
+For two sites, the distributive mechanism---each encounter between enzyme
+and substrate modifies at most one site, so that full modification
+requires repeated binding---is a source of ultrasensitivity in the MAPK
+cascade \cite{HF} and can by itself generate bistability and hysteresis
+without any imposed feedback loop \cite{MHK}. For general $n$,
+Gunawardena showed that ordered distributive phosphorylation creates an
+efficient threshold whose position grows with $n$, while the response
+above threshold need not be an abrupt switch \cite{Gun05}, and that
+steady-state invariants distinguish distributive from processive action
+experimentally \cite{Gun07}. Reviews of the molecular mechanisms and of
+the kinetic models built on them are given in \cite{SalazarHofer}.
+
+The question addressed here is how many steady states such a system can
+have, counted in the strongest algebraic sense. Chemical reaction network
+theory, as developed by Horn, Jackson and Feinberg and surveyed in
+\cite{Feinberg}, relates the graphical structure of a network to the
+qualitative behaviour of the mass-action system it induces, in particular
+to multistationarity, the existence of several positive steady states in
+one stoichiometric compatibility class. For multisite phosphorylation the
+positive theory is well developed. Thomson and Gunawardena showed that
+the steady-state phospho-form concentrations lie on a rational algebraic
+curve and that the number of stable steady states grows with $n$
+\cite{TG}; the underlying rational parameterisation of multisite
+post-translational modification systems was developed in \cite{TG2}.
+P\'erez Mill\'an, Dickenstein, Shiu and Conradi proved that the sequential
+distributive network has toric steady states, that is, a binomial
+steady-state ideal with a monomial parameterisation \cite{PMDSC}.
+Wang and Sontag proved that an $n$-site sequential distributive system
+has at most $2n-1$ positive steady states \cite{WS}. Holstein, Flockerzi
+and Conradi gave a sign condition that is necessary and sufficient for
+multistationarity and thereby a systematic way to find parameters with
+several positive steady states \cite{HFC}; Flockerzi, Holstein and
+Conradi then constructed $2n-1$ positive steady states for $n=3$ and
+$n=4$, refuting the stronger bound conjectured in \cite{WS} and showing
+that the $2n-1$ bound is attained in those cases \cite{FHC}. By contrast,
+the fully processive mechanism is rigid: Conradi and Shiu proved that
+processive multisite systems have a unique equilibrium in each invariant
+set, a global attractor, and in particular no bistability \cite{CS}.
+Thus distributivity is precisely the mechanism that creates a rich
+steady-state structure, and quantifying that richness is a natural
+problem.
+
+Gross and Hill introduced the steady-state degree of a chemical reaction
+network: the number of complex steady states of the steady-state system
+(steady-state equations together with conservation equations) for generic
+rate constants and generic initial conditions, boundary steady states---
+complex solutions with some coordinate equal to zero---included
+\cite{GH}. The steady-state degree bounds the number of positive steady
+states, measures the algebraic complexity of solving the system, and
+counts the paths a parameter homotopy must track; mixed volumes in the
+sense of Bernstein's theorem \cite{Bernstein} give a general upper bound
+for it, a bound whose behaviour for binomial steady-state systems was
+analysed further by Coons, Curiel and Gross \cite{CCG}. Gross and Hill
+computed the steady-state degree and the mixed volume for several
+infinite families of networks and, based on numerical computations up to
+$n=15$, conjectured for the multisite distributive phosphorylation
+network $PC_n$:
+\begin{quote}
+Conjecture 3.18 of \cite{GH} (Conjecture 3.17 of the arXiv version). The
+steady-state degree of the chemical reaction network $PC_n$ is $2n+1$.
+\end{quote}
+The standard bounds are far from this value. The B\'ezout bound recorded
+for $PC_n$ in Table~1 of \cite{GH} is $2^{3n+1}$, exponential in $n$, as
+expected for a square subsystem of quadratic equations in $3n+3$ species,
+and its mixed volume is $(n+1)(n+4)/2-1$, quadratic in $n$ \cite{GH}.
+The conjectured count $2n+1$ is only linear, so it cannot be obtained
+from either bound: most of the solutions that the mixed volume allows
+must escape to the boundary or to infinity, or fail to satisfy the
+conservation laws, for structural reasons that a polyhedral bound does
+not see. There is a simple intuition for why the true count should be
+linear. At steady state the net flux through each site must vanish, so
+successive phospho-forms are related by a fixed multiple of the single
+ratio $t=E/F$ of free kinase to free phosphatase; the whole
+steady-state locus, a three-dimensional variety in the $3n+3$-dimensional
+species space, is thereby parameterised by $t$
+together with two scale variables, and the three conservation laws
+collapse to one equation in $t$. The substrate conservation law involves
+the phospho-form generating polynomial of degree $n$ multiplied by a
+second factor of degree $n+1$ coming from the enzyme totals, which
+suggests a determining equation of degree $2n+1$ rather than anything
+quadratic or exponential. Making this intuition exact---in particular
+excluding boundary steady states and spurious roots introduced by
+clearing denominators---is the content of this paper.
+
+\subsection{Main result and contribution}
+Our main result proves the conjecture for all $n\ge1$, with the
+additional information that generically no steady state lies on the
+boundary and all steady states are distinct.
+\begin{theorem}\label{thm:main}
+For every $n\ge1$, the steady-state degree of $PC_n$ is $2n+1$. For generic
+rate constants and generic initial conditions, $PC_n$ has exactly $2n+1$
+complex steady states, all with every coordinate nonzero and pairwise
+distinct; there are no boundary steady states.
+\end{theorem}
+The proof is given in Sections~2--5; the genericity hypotheses used are
+collected up front in Section~\ref{sec:generic}. The argument is a direct
+elimination. Zero net flux at each site forces a one-parameter form for
+all species in terms of $t=E/F$; the three conservation laws then reduce
+to one univariate polynomial $\Phi$ of degree exactly $2n+1$ whose roots
+are in bijection with the steady states for generic parameters. The
+delicate points are to show that no root of $\Phi$ is spurious (roots at
+which a denominator cleared during the elimination would vanish) and
+that $\Phi$ is separable for generic parameters; both are handled by
+explicit resultant conditions and a rational-map argument.
+
+Theorem~\ref{thm:main} has an immediate consequence for the positive
+theory. The complex count is $2n+1$, while \cite{WS} bounds the number of
+positive steady states by $2n-1$; hence at generic positive parameters at
+least two complex steady states fail to be positive. (This is a lower
+bound on the number of non-positive steady states, not an exact count:
+far fewer than $2n-1$ of them may be positive at given parameters.) One
+of the non-positive steady states can be located explicitly.
+\begin{corollary}\label{cor:positive}
+For generic positive rate constants and generic positive totals,
+$PC_n$ has exactly $2n+1$ complex steady states, at most $2n-1$ of them
+positive; hence at least two are not positive real points. Moreover at
+least one steady state has $E/F<0$, so it is not a positive steady state
+for a sign reason alone.
+\end{corollary}
+Indeed, for positive parameters the determining polynomial $\Phi$ of
+Section~3 has degree $2n+1$, negative leading coefficient
+$-q_n\alpha_n^2$ and $\Phi(0)=-\lambda p_1<0$; since $2n+1$ is odd,
+$\Phi(t)\to+\infty$ as $t\to-\infty$, so $\Phi$ has a negative root,
+which by the bijection of Lemma~\ref{lem:bijection} is a steady state
+with $E/F<0$. The count statement combines Theorem~\ref{thm:main} with
+the bound of \cite{WS}. The main content of Theorem~\ref{thm:main} is
+the exact algebraic count itself: it is the number of paths a parameter
+homotopy for this system must track, and the elimination behind it
+describes every steady state, positive or not, through the single
+parameter $t=E/F$. This complements the constructions of \cite{FHC}:
+not only can $2n-1$ positive steady states occur (for $n=3,4$), but
+generically there are exactly $2n+1$ complex steady states in total.
+
+We do not determine the number of positive steady states at any specific
+parameters, nor the maximal number of positive steady states for
+$n\ge5$; those are the separate questions studied in \cite{WS,HFC,FHC}.
+We also do not treat non-sequential or processive phosphorylation
+mechanisms; for the processive case see \cite{CS}. The remainder of the
+paper is organised as follows. Section~2 defines the network, its
+steady-state system, and the generic conditions. Section~3 performs the
+elimination to the polynomial $\Phi$ and computes its degree.
+Section~4 establishes the bijection between roots and steady states and
+generic distinctness. Section~5 verifies that the generic conditions
+define a dense open set and completes the proof of
+Theorem~\ref{thm:main}. Section~6 collects remarks, including the
+one-site example and a computational cross-check.
+
+\section{The network and its steady-state system}
+The network $PC_n$ consists of $n$ one-site cycles glued along common
+complexes: for $i=1,\dots,n$,
+\[
+S_{i-1}+E \rightleftarrows X_i \to S_i+E,\qquad
+S_i+F \rightleftarrows Y_i \to S_{i-1}+F,
+\]
+with rates $a_i,b_i,c_i$ on the kinase side (binding, unbinding, catalysis)
+and $d_i,e_i,f_i$ on the phosphatase side. There are $3n+3$ species
+$S_0,\dots,S_n,E,F,X_1,\dots,X_n,Y_1,\dots,Y_n$ and $6n$ reactions
+\cite{GH}. Species names also denote their concentrations.
+
+Under mass-action kinetics the $X_i$ and $Y_i$ steady-state equations are
+\begin{equation}\label{eq:XY}
+a_iS_{i-1}E=(b_i+c_i)X_i,\qquad d_iS_iF=(e_i+f_i)Y_i\qquad(i=1,\dots,n).
+\end{equation}
+Write $J_i=c_iX_i-f_iY_i$ for the net flux through site $i$. The $S_0$
+equation simplifies to $-J_1=0$, the $S_i$ equation ($1\le i<n$) to
+$J_i-J_{i+1}=0$, and the $S_n$ equation to $J_n=0$. The $E$ and $F$
+equations are negatives of the sums of the $X_i$ and $Y_i$ equations, hence
+linear combinations of the others, as noted in \cite{GH}.
+
+The three conservation laws are taken in total form:
+\[
+\bar E=E+\sum_iX_i,\qquad \bar F=F+\sum_iY_i,\qquad
+\bar S=\sum_{i=0}^nS_i+\sum_iX_i+\sum_iY_i .
+\]
+The third conservation equation of \cite{GH}, written with initial
+conditions $\mathbf c$, is equivalent to constancy of $\bar S$ given the
+first two laws, since $\sum_iX_i=\bar E-E$ and $\sum_iY_i=\bar F-F$. The map
+from initial conditions $\mathbf c$ to totals $(\bar E,\bar F,\bar S)$ is
+linear and surjective (varying only $c_E$, $c_F$, $c_{S_0}$ moves the three
+totals independently), so generic initial conditions avoid the preimage of
+any finite union of proper algebraic subsets of total space. Hence
+``generic rates and generic totals'' is the same genericity as in the
+definition of \cite{GH}.
+
+
+\subsection{Notation and generic conditions}\label{sec:generic}
+We collect here, before the elimination, the notation and the genericity
+hypotheses that will be used throughout. Put
+$p_i=a_i/(b_i+c_i)$, $q_i=d_i/(e_i+f_i)$, $t=E/F$,
+$r_i=c_ip_i/(f_iq_i)$, $\alpha_0=1$, $\alpha_i=r_1\cdots r_i$, and
+$\lambda=\bar E/\bar F$. Define polynomials
+\[
+A(t)=\sum_{i=0}^n\alpha_it^i,\quad
+P(t)=\sum_{i=1}^np_i\alpha_{i-1}t^{i-1},\quad
+Q(t)=\sum_{i=1}^nq_i\alpha_it^i=t\tilde Q(t),\quad
+\tilde Q(t)=\sum_{i=1}^nq_i\alpha_it^{i-1},
+\]
+and $D_1(t)=\lambda\tilde Q(t)-P(t)$. Then $A$ has degree $n$ with
+leading term $\alpha_nt^n$; $P$ has degree $n-1$ with leading term
+$p_n\alpha_{n-1}t^{n-1}$; $Q$ has degree $n$ with leading term
+$q_n\alpha_nt^n$; $\tilde Q$ has degree $n-1$ with leading term
+$q_n\alpha_nt^{n-1}$; and $D_1$ has degree at most $n-1$. The conditions
+used are, in parameters $p_i,q_i,\alpha_i,\lambda,\bar F,\bar S$ (with
+$\bar E=\lambda\bar F$):
+\begin{itemize}
+\item[(G1)] all $p_i,q_i,r_i,\lambda,\bar F,\bar S$ nonzero;
+\item[(G2)] $\lambda q_n\alpha_n-p_n\alpha_{n-1}\ne0$;
+\item[(G3)] $D_1(\lambda)\ne0$;
+\item[(G4)] $\operatorname{Res}(A,D_1)\ne0$;
+\item[(G5)] $\operatorname{Res}(P,\tilde Q)\ne0$;
+\item[(G6)] $Q(-1)-P(-1)\ne0$;
+\item[(G7)] the discriminant of the polynomial $\Phi$ defined in
+\eqref{eq:Phi} is nonzero.
+\end{itemize}
+Section~5 shows that (G1)--(G7) define a dense open subset of parameter
+space; in particular they hold for generic rate constants and generic
+initial conditions, and also for generic positive parameters, since a
+dense open condition that is not identically violated on the positive
+orthant restricts to a dense open condition there (each of (G2)--(G7) is
+the nonvanishing of a polynomial that takes nonzero values at positive
+points, as the proof in Section~5 makes explicit through the
+surjectivity of the coefficient map).
+
+\section{Elimination to one variable}
+Throughout, parameters satisfy the generic conditions (G1)--(G7) of
+Section~\ref{sec:generic}.
+
+\begin{lemma}\label{lem:flux}
+$J_i=0$ for all $i$, i.e.\ $c_iX_i=f_iY_i$.
+\end{lemma}
+\begin{proof}
+This is immediate from the simplified $S$-equations above:
+$J_1=0$, $J_i=J_{i+1}$ for $1\le i<n$, and $J_n=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:noboundary}
+If $\bar E,\bar F,\bar S$ and all rates are nonzero and $b_i+c_i$,
+$e_i+f_i$ are nonzero, then every steady state has $E,F,S_0$ nonzero, and
+hence (by Lemma~\ref{lem:param}) every coordinate nonzero. In particular
+there is no boundary steady state.
+\end{lemma}
+\begin{proof}
+If $E=0$, then \eqref{eq:XY} gives $X_i=0$ for all $i$, contradicting
+$\bar E=E+\sum_iX_i\ne0$. If $F=0$, then \eqref{eq:XY} gives $Y_i=0$ for
+all $i$, contradicting $\bar F=F+\sum_iY_i\ne0$. If $S_0=0$, then
+\eqref{eq:XY} gives $X_1=0$; Lemma~\ref{lem:flux} gives $Y_1=0$; then
+$d_1S_1F=(e_1+f_1)Y_1=0$ with $d_1,F\ne0$ gives $S_1=0$. Inductively all
+$S_i,X_i,Y_i$ vanish, contradicting $\bar S\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:param}
+With the notation of Section~\ref{sec:generic}, every steady state
+satisfies
+\[
+S_i=\alpha_it^iS_0,\qquad X_i=p_i\alpha_{i-1}t^{i-1}S_0E,\qquad
+Y_i=q_i\alpha_it^iS_0F,
+\]
+and conversely every point of this form with $t,S_0,F$ nonzero and $E=tF$
+satisfies all steady-state equations.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:XY}, $X_i=p_iS_{i-1}E$ and $Y_i=q_iS_iF$. Lemma~\ref{lem:flux}
+gives $c_ip_iS_{i-1}E=f_iq_iS_iF$, i.e.\ $S_i=r_itS_{i-1}$, and induction
+gives the displayed formulas. Conversely, points of this form satisfy
+\eqref{eq:XY} and $J_i=0$ by construction; the $S$-equations are equivalent
+to the flux relations, and the $E,F$ equations are combinations of the
+others.
+\end{proof}
+
+Thus steady states correspond bijectively to triples $(t,S_0,F)$ with all
+entries nonzero satisfying the three conservation laws, which in terms of
+$A,P,Q$ become
+\begin{equation}\label{eq:cons}
+\bar E=E\bigl(1+S_0P(t)\bigr),\qquad
+\bar F=F\bigl(1+S_0Q(t)\bigr),\qquad
+\bar S=S_0\bigl[A(t)+F\bigl(tP(t)+Q(t)\bigr)\bigr].
+\end{equation}
+Recall $\lambda=\bar E/\bar F$ and $D_1(t)=\lambda\tilde Q(t)-P(t)$, of
+degree at most $n-1$ with leading coefficient
+$\lambda q_n\alpha_n-p_n\alpha_{n-1}$ when (G2) holds. Taking the ratio of the first two equations in
+\eqref{eq:cons} gives $S_0(\lambda Q-tP)=t-\lambda$, and
+$\lambda Q-tP=tD_1(t)$.
+
+\begin{lemma}\label{lem:elim}
+Assume $D_1(\lambda)\ne0$ (condition (G3)). Then $t\ne\lambda$,
+$D_1(t)\ne0$ and $Q(t)-P(t)\ne0$ at every steady state, and
+\[
+S_0=\frac{t-\lambda}{tD_1(t)},\quad
+1+S_0Q(t)=\frac{Q(t)-P(t)}{D_1(t)},\quad
+1+S_0P(t)=\frac{\lambda\,(Q(t)-P(t))}{tD_1(t)},
+\]
+\[
+F=\frac{\bar F D_1(t)}{Q(t)-P(t)},\quad E=tF.
+\]
+Moreover, with
+\begin{equation}\label{eq:Phi}
+\Phi(t)=\bar S\cdot tD_1(t)\bigl(Q(t)-P(t)\bigr)
+-A(t)(t-\lambda)\bigl(Q(t)-P(t)\bigr)
+-\bar F(t-\lambda)\bigl(tP(t)+Q(t)\bigr)D_1(t),
+\end{equation}
+one has the identity
+\[
+\Phi(t)=tD_1(t)\bigl(Q(t)-P(t)\bigr)\cdot
+\Bigl(\bar S-S_0\bigl[A(t)+F\bigl(tP(t)+Q(t)\bigr)\bigr]\Bigr)
+\]
+upon substituting the formulas for $S_0$ and $F$. Hence, when
+$t,D_1(t),Q(t)-P(t)$ are all nonzero, $\Phi(t)=0$ if and only if the third
+conservation law in \eqref{eq:cons} holds; the first two hold by the
+displayed identities, since $F(1+S_0Q)=\bar F$ and
+$E(1+S_0P)=\lambda\bar F=\bar E$.
+\end{lemma}
+\begin{proof}
+If $t=\lambda$, the ratio equation gives
+$S_0\lambda\bigl(Q(\lambda)-P(\lambda)\bigr)=0$. But
+$Q(\lambda)-P(\lambda)=\lambda\tilde Q(\lambda)-P(\lambda)=D_1(\lambda)\ne0$
+and $S_0,\lambda\ne0$, a contradiction. If $D_1(t)=0$, the ratio
+equation $S_0tD_1(t)=t-\lambda$ forces $t=\lambda$, again contradicting
+$D_1(\lambda)\ne0$; hence $D_1(t)\ne0$ and division by $D_1(t)$ below is
+legitimate. The formulas for $S_0$ and the two
+identities follow by substituting $S_0=(t-\lambda)/(tD_1(t))$ and
+simplifying. Since $\bar F=F(1+S_0Q)\ne0$, the identity
+$1+S_0Q=(Q-P)/D_1$ also gives $Q(t)-P(t)\ne0$, so division by $Q-P$ is
+legitimate; $F$ is then forced by $\bar F=F(1+S_0Q)$. For the identity,
+substituting $S_0=(t-\lambda)/(tD_1(t))$ and
+$F=\bar F D_1(t)/(Q(t)-P(t))$ gives
+$tD_1(Q-P)\cdot S_0A=(t-\lambda)(Q-P)A$ and
+$tD_1(Q-P)\cdot S_0F(tP+Q)=\bar F(t-\lambda)D_1(tP+Q)$;
+subtracting these from $\bar S\cdot tD_1(Q-P)$ yields exactly
+\eqref{eq:Phi}.
+\end{proof}
+
+\begin{proposition}\label{prop:deg}
+$\Phi$ has degree exactly $2n+1$ with leading coefficient
+$-q_n\alpha_n^2$, and $\Phi(0)=-\lambda p_1\ne0$.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:Phi} the first term has degree at most $1+(n-1)+n=2n$; the
+second term has degree exactly $n+1+n=2n+1$ with leading coefficient
+$-\alpha_n\cdot q_n\alpha_n=-q_n\alpha_n^2$; the third term has degree at
+most $1+n+(n-1)=2n$, since $tP$ and $Q$ both have degree $n$. Only the
+second term reaches degree $2n+1$, so no cancellation of its leading term
+is possible; this holds even if $D_1$ drops degree. At $t=0$:
+$A(0)=1$, $P(0)=p_1$, $Q(0)=0$, the first and third terms vanish, and
+$\Phi(0)=-(1)(-\lambda)(-p_1)=-\lambda p_1$.
+\end{proof}
+
+\section{Roots versus steady states}
+Note the identity $Q-P=(t-\lambda)\tilde Q+D_1$, from $Q=t\tilde Q$ and
+$D_1=\lambda\tilde Q-P$.
+
+\begin{lemma}\label{lem:bijection}
+Under (G1)--(G6), no root of $\Phi$ satisfies $t=0$, $t=\lambda$,
+$D_1(t)=0$, or $Q(t)=P(t)$. Hence roots of $\Phi$ are in bijection with
+steady states.
+\end{lemma}
+\begin{proof}
+$t=0$ is excluded by Proposition~\ref{prop:deg}. At $t=\lambda$,
+$\Phi(\lambda)=\bar S\lambda D_1(\lambda)^2\ne0$ by (G1) and (G3), since
+$Q(\lambda)-P(\lambda)=D_1(\lambda)$ and the other two terms contain the
+factor $t-\lambda$.
+
+Suppose $D_1(t)=0$ and $\Phi(t)=0$. Using $Q-P=(t-\lambda)\tilde Q+D_1$,
+\eqref{eq:Phi} reduces to $A(t)(t-\lambda)^2\tilde Q(t)=0$. The three
+factors are excluded respectively by $\operatorname{Res}(A,D_1)\ne0$ (G4),
+by $D_1(\lambda)\ne0$ (G3), and by $\operatorname{Res}(P,\tilde Q)\ne0$
+(G5): if $\tilde Q(t)=D_1(t)=0$ then $P(t)=\lambda\tilde Q(t)-D_1(t)=0$, a
+common root of $P$ and $\tilde Q$. (Thus $\operatorname{Res}(D_1,\tilde
+Q)\ne0$ is implied by (G5) and need not be assumed separately.)
+
+Suppose $Q(t)=P(t)$ and $\Phi(t)=0$. Then \eqref{eq:Phi} reduces to
+$-\bar F(t-\lambda)(t+1)P(t)D_1(t)=0$, using $tP+Q=(t+1)P$. Here
+$\bar F\ne0$ by (G1); $t\ne\lambda$, else
+$D_1(\lambda)=Q(\lambda)-P(\lambda)=0$ against (G3); $t\ne-1$ by
+$Q(-1)\ne P(-1)$ (G6); $P(t)\ne0$, since $P(t)=Q(t)=0$ forces $t=0$
+(contradicting $P(0)=p_1\ne0$) or $\tilde Q(t)=0$ (contradicting (G5));
+and $D_1(t)\ne0$, since $D_1(t)=0$ together with $Q(t)=P(t)$ gives
+$(t-\lambda)\tilde Q(t)=0$ by the identity above, both alternatives
+already excluded.
+
+Therefore every root $t$ of $\Phi$ has $t,D_1(t),Q(t)-P(t)$ nonzero and
+$t\ne\lambda$, and Lemma~\ref{lem:elim} reconstructs $(S_0,F,E)$ uniquely
+with all three conservation laws satisfied; Lemma~\ref{lem:param} then
+gives a steady state with all coordinates nonzero. Conversely, the value
+$t=E/F$ of any steady state is nonzero by Lemma~\ref{lem:noboundary} and is
+a root of $\Phi$ by Lemma~\ref{lem:elim}. Distinct roots give distinct
+values of $E/F$, hence distinct steady states.
+\end{proof}
+
+\begin{lemma}\label{lem:distinct}
+Under (G1)--(G6), for all but finitely many values of $\bar S$ the
+polynomial $\Phi$ has $2n+1$ distinct roots. In particular its discriminant
+is not identically zero as a polynomial in the parameters.
+\end{lemma}
+\begin{proof}
+Write $\Phi(t)=\bar S\operatorname{Den}(t)-\operatorname{Num}(t)$ with
+$\operatorname{Den}(t)=tD_1(t)(Q(t)-P(t))$ of degree $2n$ and
+$\operatorname{Num}(t)=A(t)(t-\lambda)(Q(t)-P(t))
++\bar F(t-\lambda)(tP(t)+Q(t))D_1(t)$ of degree $2n+1$ with leading
+coefficient $q_n\alpha_n^2$. By Lemma~\ref{lem:bijection}, $\Phi$ does not
+vanish at any zero of $\operatorname{Den}$ (the points $t=0$, $D_1(t)=0$,
+$Q(t)=P(t)$); since $\Phi=\bar S\operatorname{Den}-\operatorname{Num}$,
+$\operatorname{Num}$ does not vanish there either, so
+$\operatorname{Num}$ and $\operatorname{Den}$ are coprime. Hence
+$f=\operatorname{Num}/\operatorname{Den}$ is a map of projective lines of
+degree $\max(2n+1,2n)=2n+1$, with a simple pole at infinity. A nonconstant
+rational function in characteristic zero has only finitely many critical
+values; for $\bar S$ outside this finite set, $f(t)=\bar S$ has $2n+1$
+simple preimages, i.e.\ $\Phi$ has $2n+1$ distinct roots.
+\end{proof}
+
+\section{Genericity and proof of the main theorem}
+\begin{proposition}\label{prop:generic}
+Conditions (G1)--(G7) define a dense open subset of parameter
+space; in particular they hold for generic rate constants and generic
+initial conditions.
+\end{proposition}
+\begin{proof}
+The coefficient map
+$(p_i,q_i,\alpha_i)\mapsto(A,P,\tilde Q)$ is an isomorphism onto the
+region where $A$ has constant term $1$ and all coefficients of
+$A,P,\tilde Q$ are nonzero: given such $A,P,\tilde Q$, setting
+$\alpha_i$ to the $t^i$-coefficient of $A$, $p_i$ to the
+$t^{i-1}$-coefficient of $P$ divided by $\alpha_{i-1}$, and $q_i$ to the
+$t^{i-1}$-coefficient of $\tilde Q$ divided by $\alpha_i$ realises
+$(A,P,\tilde Q)$, and this inverse is regular. In particular the map is
+dominant onto coefficient space, so the pullback of any polynomial in the
+coefficients that is not identically zero is not identically zero in the
+parameters. It remains to give witnesses that each condition is not
+identically violated, in fact already at positive parameters. Take
+$\alpha_i=1$ for all $i$, $q_i=1$ for all $i$, $p_1=1$, $p_i=2$ for
+$i\ge2$, and $\lambda=2$; then $\tilde Q(t)=1+t+\dots+t^{n-1}$,
+$P(t)=2\tilde Q(t)-1$ and $D_1(t)=\lambda\tilde Q(t)-P(t)=1$, so (G1)
+and (G3) hold, $\operatorname{Res}(A,D_1)=1\ne0$ gives (G4), a common
+root of $P$ and $\tilde Q$ would satisfy $0=P=2\tilde Q-1=-1$, giving
+(G5), and $Q(-1)-P(-1)=-3\tilde Q(-1)+1\in\{-2,1\}$ gives (G6). For
+(G2), the same choice with $\lambda=3$ gives
+$\lambda q_n\alpha_n-p_n\alpha_{n-1}=3-p_n\ne0$. Finally (G7) is not
+identically zero by Lemma~\ref{lem:distinct}. The nonzero part of
+parameter space $(p_i,q_i,\alpha_i,\lambda,\bar F,\bar S)$ is irreducible,
+so the finite intersection of these nonempty Zariski open conditions is
+dense open. Finally, arbitrary nonzero $p_i,q_i,r_i$ are realised by rates avoiding
+the degenerate hyperplanes $s_i=-1$ and $u_i=-1$ (where $b_i+c_i$ or
+$e_i+f_i$ would vanish): choose $u_i\notin\{0,-1\}$ also avoiding the
+single value making $s_i:=(r_iq_i/p_i)u_i$ equal $-1$ or $0$, and take
+$b_i=e_i=1$, $c_i=s_i$, $f_i=u_i$, $a_i=p_i(1+s_i)$, $d_i=q_i(1+u_i)$;
+then $s_i/u_i=r_iq_i/p_i$, so $r_i=c_ip_i/(f_iq_i)$, and all rates and
+$b_i+c_i$, $e_i+f_i$ are nonzero. Together with the
+surjectivity of initial conditions onto totals, genericity in rates and
+initial conditions follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:generic}, conditions (G1)--(G7) hold for generic
+rate constants and generic initial conditions. By
+Proposition~\ref{prop:deg}, $\Phi$ has degree $2n+1$; by (G7) and
+Lemma~\ref{lem:distinct} its $2n+1$ roots are distinct for generic
+parameters; by Lemma~\ref{lem:bijection} they are in bijection with the
+steady states, which have all coordinates nonzero by
+Lemma~\ref{lem:noboundary}. This is exactly the count in the definition of
+steady-state degree in \cite{GH}, proving Conjecture 3.18 of \cite{GH}.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[The one-site case]
+For $n=1$ the elimination can be seen in full. Here
+$A(t)=1+\alpha_1t$, $P(t)=p_1$, $Q(t)=q_1\alpha_1t$ and
+$D_1(t)=\lambda q_1\alpha_1-p_1$ is constant, so \eqref{eq:Phi} gives a
+cubic $\Phi$ with leading coefficient $-q_1\alpha_1^2$ and
+$\Phi(0)=-\lambda p_1$: the steady-state degree of the single futile
+cycle is $3=2\cdot1+1$, while at most $1=2\cdot1-1$ steady state is
+positive, in agreement with the uniqueness of the positive steady state
+of a single phosphorylation cycle. The two remaining complex steady
+states are non-positive, as Corollary~\ref{cor:positive} requires; for positive
+parameters one of them has $E/F<0$. For general $n$ the same mechanism
+persists, with $A$ of degree $n$ and $Q-P$ of degree $n$ producing the
+degree $2n+1$ through their product in \eqref{eq:Phi}, and no other term
+reaching that degree.
+\end{remark}
+\begin{remark}
+The generic complex count is $2n+1$, while \cite{WS} bounds the number
+of positive (real, all coordinates $>0$) steady states by $2n-1$.
+Hence, at generic parameters, at least two of the
+$2n+1$ complex steady states fail to be positive real points; they may be
+non-real or real with some non-positive coordinate. The proof gives no
+information about how many are positive at given parameters.
+\end{remark}
+\begin{remark}
+The elimination is independent of the positive reparameterisation of
+\cite{WS} mentioned in \cite{GH}; working directly with $t=E/F$ treats
+complex and boundary steady states in the same argument, and
+Lemma~\ref{lem:noboundary} shows the boundary contributes nothing
+generically.
+\end{remark}
+\begin{remark}[Computational check]
+As a cross-check, the formulas were verified symbolically and numerically
+for $n=1,\dots,7$ at explicit rational parameters: $\Phi$ has degree
+$3,5,7,9,11,13,15$ respectively, leading coefficient $-q_n\alpha_n^2$,
+$\Phi(0)=-\lambda p_1$, nonzero discriminant, and each root reconstructs a
+point satisfying all three conservation laws to within $10^{-8}$. The verification script is supplied as supplementary material
+(\texttt{steady-state-degree-}\allowbreak\texttt{supplementary.zip}, SHA-256
+\allowbreak{\scriptsize\texttt{b2a5d729ccded295aba25c624f2e777a}}\allowbreak{\scriptsize\texttt{2bb67f15863d53cb29bd20b05df0e66a}}). The proof above does not depend on this
+computation.
+\end{remark}
+
+\section*{Declarations}
+\textbf{Funding.} No funding was received for this work.
+
+\textbf{Competing interests.} The author has no relevant financial or
+non-financial interests to disclose.
+
+\textbf{Data availability.} The verification script is supplied as
+supplementary material with this article.
+
+\textbf{Declaration of AI use.} AI tools were used to assist with
+literature checking, symbolic computation, and improving the readability
+and language of this manuscript. The author reviewed and edited the
+content and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+\bibitem{Bernstein} D. N. Bernstein, The number of roots of a system of
+equations, \emph{Functional Analysis and Its Applications} 9 (1975),
+183--185. doi:10.1007/BF01075595.
+\bibitem{CCG} J. I. Coons, M. Curiel and E. Gross, Mixed volumes of
+networks with binomial steady-states, \emph{Journal of Symbolic
+Computation} 128 (2025), 102395. doi:10.1016/j.jsc.2024.102395.
+\bibitem{CS} C. Conradi and A. Shiu, A global convergence result for
+processive multisite phosphorylation systems, \emph{Bulletin of
+Mathematical Biology} 77 (2015), 126--155.
+doi:10.1007/s11538-014-0054-4.
+\bibitem{Feinberg} M. Feinberg, \emph{Foundations of Chemical Reaction
+Network Theory}, Applied Mathematical Sciences 202, Springer, Cham,
+2019. doi:10.1007/978-3-030-03858-8.
+\bibitem{FHC} D. Flockerzi, K. Holstein and C. Conradi, $N$-site
+phosphorylation systems with $2N-1$ steady states, \emph{Bulletin of
+Mathematical Biology} 76 (2014), 1892--1916.
+doi:10.1007/s11538-014-9984-0.
+\bibitem{GK} A. Goldbeter and D. E. Koshland, Jr., An amplified sensitivity
+arising from covalent modification in biological systems,
+\emph{Proceedings of the National Academy of Sciences of the United
+States of America} 78 (1981), 6840--6844.
+\bibitem{GH} E. Gross and C. Hill, The steady-state degree and mixed volume
+of a chemical reaction network, \emph{Advances in Applied Mathematics} 131
+(2021), 102254. doi:10.1016/j.aam.2021.102254; arXiv:1909.06652.
+\bibitem{Gun05} J. Gunawardena, Multisite protein phosphorylation makes a
+good threshold but can be a poor switch, \emph{Proceedings of the
+National Academy of Sciences of the United States of America} 102 (2005),
+14617--14622. doi:10.1073/pnas.0507322102.
+\bibitem{Gun07} J. Gunawardena, Distributivity and processivity in
+multisite phosphorylation can be distinguished through steady-state
+invariants, \emph{Biophysical Journal} 93 (2007), 3828--3834.
+doi:10.1529/biophysj.107.110866.
+\bibitem{HFC} K. Holstein, D. Flockerzi and C. Conradi, Multistationarity
+in sequential distributed multisite phosphorylation networks,
+\emph{Bulletin of Mathematical Biology} 75 (2013), 2028--2058.
+doi:10.1007/s11538-013-9878-6.
+\bibitem{HF} C.-Y. F. Huang and J. E. Ferrell, Jr., Ultrasensitivity in
+the mitogen-activated protein kinase cascade, \emph{Proceedings of the
+National Academy of Sciences of the United States of America} 93 (1996),
+10078--10083. doi:10.1073/pnas.93.19.10078.
+\bibitem{MHK} N. I. Markevich, J. B. Hoek and B. N. Kholodenko, Signaling
+switches and bistability arising from multisite phosphorylation in
+protein kinase cascades, \emph{Journal of Cell Biology} 164 (2004),
+353--359. doi:10.1083/jcb.200308060.
+\bibitem{PMDSC} M. P\'erez Mill\'an, A. Dickenstein, A. Shiu and
+C. Conradi, Chemical reaction systems with toric steady states,
+\emph{Bulletin of Mathematical Biology} 74 (2012), 1027--1065.
+\bibitem{SalazarHofer} C. Salazar and T. H\"ofer, Multisite protein
+phosphorylation---from molecular mechanisms to kinetic models,
+\emph{FEBS Journal} 276 (2009), 3177--3198.
+\bibitem{TG} M. Thomson and J. Gunawardena, Unlimited multistability in
+multisite phosphorylation systems, \emph{Nature} 460 (2009), 274--277.
+doi:10.1038/nature08102.
+\bibitem{TG2} M. Thomson and J. Gunawardena, The rational parameterization
+theorem for multisite post-translational modification systems,
+\emph{Journal of Theoretical Biology} 261 (2009), 626--636.
+doi:10.1016/j.jtbi.2009.09.003.
+\bibitem{WS} L. Wang and E. D. Sontag, On the number of steady states in a
+multiple futile cycle, \emph{Journal of Mathematical Biology} 57 (2008),
+29--52. doi:10.1007/s00285-007-0145-z.
+\end{thebibliography}
+\end{document}
